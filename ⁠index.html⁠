@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>cyu's Closet ♡ | My Shopping Diary</title>
+  <!-- Safari 加入主畫面設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="cyu's Closet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream-bg: #FCF9F5;
+      --card-bg: #FFFFFF;
+      --ballet-pink: #F2D7DC;
+      --ballet-pink-deep: #D99AA6;
+      --ballet-pink-soft: #FAF0F2;
+      --light-gray: #EFECE8;
+      --border-gray: #E5E0DA;
+      --text-main: #4A4442;
+      --text-sub: #8A817C;
+      --danger: #C96B77;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --shadow-soft: 0 8px 24px rgba(120, 100, 95, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 20px 12px 24px;
+    }
+
+    header h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+    }
+
+    header p {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background-color: var(--ballet-pink-deep);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(217, 154, 166, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: #CC8996;
+      transform: translateY(-1px);
+    }
+
+    .btn-quick-filter {
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      border: 1.5px solid var(--ballet-pink);
+    }
+
+    .btn-quick-filter.active {
+      background-color: var(--ballet-pink);
+      color: var(--text-main);
+      border-color: var(--ballet-pink-deep);
+    }
+
+    .badge-count {
+      background-color: var(--ballet-pink-deep);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Order List */
+    .order-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .order-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .order-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      border: 1px solid var(--light-gray);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-card.urgent {
+      border: 1.5px solid var(--ballet-pink-deep);
+      background: linear-gradient(180deg, #FFFDFD 0%, var(--ballet-pink-soft) 100%);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .item-price {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ballet-pink-deep);
+      white-space: nowrap;
+    }
+
+    .meta-row {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .tag-category {
+      background-color: var(--light-gray);
+      color: var(--text-main);
+    }
+
+    .tag-status-arrived {
+      background-color: var(--ballet-pink);
+      color: #8F4251;
+    }
+
+    .tag-status-normal {
+      background-color: #F4F1ED;
+      color: var(--text-sub);
+    }
+
+    .tag-status-done {
+      background-color: #E8EFEA;
+      color: #54735E;
+    }
+
+    .tag-pay-unpaid {
+      background-color: #FBF1E4;
+      color: #9E6E3B;
+    }
+
+    .tag-pay-paid {
+      background-color: #EFECE8;
+      color: #6B6561;
+    }
+
+    .detail-box {
+      background-color: rgba(243, 240, 236, 0.55);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .detail-box strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-gray);
+    }
+
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gray);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background-color: var(--light-gray);
+    }
+
+    .btn-sm-danger {
+      color: var(--danger);
+      border-color: #EED4D8;
+    }
+
+    .btn-sm-danger:hover {
+      background-color: var(--ballet-pink-soft);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      color: var(--text-sub);
+      border: 1px dashed var(--border-gray);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 68, 66, 0.35);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: 0 20px 45px rgba(74, 68, 66, 0.16);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: var(--light-gray);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-gray);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background: #FFFEFC;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--ballet-pink-deep);
+      box-shadow: 0 0 0 3px var(--ballet-pink-soft);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-secondary {
+      background: var(--light-gray);
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>cyu's Closet ♡</h1>
+      <p>My Shopping Diary ♡</p>
+    </header>
+
+    <section class="action-bar">
+      <button type="button" class="btn btn-quick-filter" id="quickUnpickedBtn">
+        快速篩選尚未取貨
+        <span class="badge-count" id="unpickedCount">0</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="openAddModalBtn">
+        ＋ 新增購物紀錄
+      </button>
+    </section>
+
+    <main class="order-list" id="orderList"></main>
+  </div>
+
+  <!-- 新增 / 編輯 彈出視窗 -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">新增購物紀錄</h2>
+        <button type="button" class="close-btn" id="closeModalBtn">×</button>
+      </div>
+
+      <form id="orderForm">
+        <input type="hidden" id="editId" />
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="itemName">商品名稱 *</label>
+            <input type="text" id="itemName" placeholder="例如：奶油白蝴蝶結針織上衣" required />
+          </div>
+
+          <div class="form-group">
+            <label for="storeName">購買店家 *</label>
+            <input type="text" id="storeName" placeholder="例如：PAZZO / 蝦皮韓系賣家" required />
+          </div>
+
+          <div class="form-group">
+            <label for="purchaseDate">購買日期 *</label>
+            <input type="date" id="purchaseDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="category">商品分類 *</label>
+            <select id="category" required>
+              <option value="上衣">上衣</option>
+              <option value="裙子">裙子</option>
+              <option value="短褲">短褲</option>
+              <option value="長褲">長褲</option>
+              <option value="套裝">套裝</option>
+              <option value="外套">外套</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">實際付款金額 (NT$) *</label>
+            <input type="number" id="amount" min="0" placeholder="例如：890" required />
+          </div>
+
+          <div class="form-group">
+            <label for="shippingStatus">貨況狀態 *</label>
+            <select id="shippingStatus" required>
+              <option value="備貨中">備貨中</option>
+              <option value="已出貨">已出貨</option>
+              <option value="到貨未取">到貨未取</option>
+              <option value="已取貨">已取貨</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentStatus">付款狀態 *</label>
+            <select id="paymentStatus" required>
+              <option value="待付款">待付款</option>
+              <option value="已付款">已付款</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentMethod">付款方式</label>
+            <select id="paymentMethod">
+              <option value="貨到付款">貨到付款</option>
+              <option value="信用卡">信用卡</option>
+              <option value="行動支付">行動支付</option>
+              <option value="轉帳匯款">轉帳匯款</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="orderNumber">訂單編號</label>
+            <input type="text" id="orderNumber" placeholder="選填" />
+          </div>
+
+          <div class="form-group">
+            <label for="trackingNumber">物流追蹤編號</label>
+            <input type="text" id="trackingNumber" placeholder="選填" />
+          </div>
+
+          <div class="form-group">
+            <label for="pickupStore">取貨門市</label>
+            <input type="text" id="pickupStore" placeholder="例如：7-11 政大門市" />
+          </div>
+
+          <div class="form-group">
+            <label for="pickupDeadline">取貨期限</label>
+            <input type="date" id="pickupDeadline" />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="notes">備註欄位</label>
+            <textarea id="notes" rows="2" placeholder="尺寸、顏色、優惠券說明等..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelModalBtn">取消</button>
+          <button type="submit" class="btn btn-primary">儲存紀錄</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 第一版先使用暫存範例資料（模組 4 再加入 LocalStorage 永久保存）
+    let orders = [
+      {
+        id: "demo-1",
+        itemName: "芭蕾粉緞帶羅紋上衣",
+        storeName: "MEIER.Q",
+        purchaseDate: "2026-12-16",
+        category: "上衣",
+        amount: 790,
+        shippingStatus: "到貨未取",
+        paymentStatus: "待付款",
+        paymentMethod: "貨到付款",
+        orderNumber: "MQ2026121601",
+        trackingNumber: "711-8892341",
+        pickupStore: "7-11 指南門市",
+        pickupDeadline: "2026-12-22",
+        notes: "S 號，記得帶現金取貨"
+      },
+      {
+        id: "demo-2",
+        itemName: "奶油白毛呢百褶短裙",
+        storeName: "PAZZO",
+        purchaseDate: "2026-12-14",
+        category: "裙子",
+        amount: 990,
+        shippingStatus: "已出貨",
+        paymentStatus: "已付款",
+        paymentMethod: "信用卡",
+        orderNumber: "PZ2026121488",
+        trackingNumber: "FM-5521094",
+        pickupStore: "全家 政大店",
+        pickupDeadline: "",
+        notes: "免運活動購入"
+      },
+      {
+        id: "demo-3",
+        itemName: "燕麥色羊毛短版外套",
+        storeName: "ATTENTION",
+        purchaseDate: "2026-12-10",
+        category: "外套",
+        amount: 1680,
+        shippingStatus: "已取貨",
+        paymentStatus: "已付款",
+        paymentMethod: "行動支付",
+        orderNumber: "AT2026121033",
+        trackingNumber: "711-6612090",
+        pickupStore: "7-11 指南門市",
+        pickupDeadline: "2026-12-15",
+        notes: "版型很挺，穿起來很顯瘦"
+      }
+    ];
+
+    let onlyUnpicked = false;
+
+    const orderListEl = document.getElementById("orderList");
+    const unpickedCountEl = document.getElementById("unpickedCount");
+    const quickUnpickedBtn = document.getElementById("quickUnpickedBtn");
+    const orderModal = document.getElementById("orderModal");
+    const orderForm = document.getElementById("orderForm");
+    const modalTitle = document.getElementById("modalTitle");
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function getStatusTagClass(status) {
+      if (status === "到貨未取") return "tag-status-arrived";
+      if (status === "已取貨") return "tag-status-done";
+      return "tag-status-normal";
+    }
+
+    function renderOrders() {
+      const arrivedCount = orders.filter(o => o.shippingStatus === "到貨未取").length;
+      unpickedCountEl.textContent = arrivedCount;
+
+      const filtered = onlyUnpicked
+        ? orders.filter(o => o.shippingStatus === "到貨未取")
+        : orders;
+
+      if (filtered.length === 0) {
+        orderListEl.innerHTML = `
+          <div class="empty-state">
+            ${onlyUnpicked ? "目前沒有「到貨未取」的包裹，不用擔心逾期 ♡" : "還沒有任何購物紀錄，點擊上方按鈕新增第一筆吧 ♡"}
+          </div>
+        `;
+        return;
+      }
+
+      orderListEl.innerHTML = filtered.map(order => {
+        const isUrgent = order.shippingStatus === "到貨未取";
+        const details = [];
+        if (order.pickupStore) details.push(`<div><strong>取貨門市：</strong>${escapeHtml(order.pickupStore)}</div>`);
+        if (order.pickupDeadline) details.push(`<div><strong>取貨期限：</strong>${escapeHtml(order.pickupDeadline)}</div>`);
+        if (order.paymentMethod) details.push(`<div><strong>付款方式：</strong>${escapeHtml(order.paymentMethod)}</div>`);
+        if (order.orderNumber) details.push(`<div><strong>訂單編號：</strong>${escapeHtml(order.orderNumber)}</div>`);
+        if (order.trackingNumber) details.push(`<div><strong>物流編號：</strong>${escapeHtml(order.trackingNumber)}</div>`);
+        if (order.notes) details.push(`<div><strong>備註：</strong>${escapeHtml(order.notes)}</div>`);
+
+        return `
+          <article class="order-card ${isUrgent ? "urgent" : ""}">
+            <div class="card-top">
+              <div class="item-title">${escapeHtml(order.itemName)}</div>
+              <div class="item-price">NT$ ${Number(order.amount).toLocaleString()}</div>
+            </div>
+
+            <div class="meta-row">
+              <span>${escapeHtml(order.storeName)}</span>
+              <span>·</span>
+              <span>${escapeHtml(order.purchaseDate)}</span>
+            </div>
+
+            <div class="tags">
+              <span class="tag tag-category">${escapeHtml(order.category)}</span>
+              <span class="tag ${getStatusTagClass(order.shippingStatus)}">${escapeHtml(order.shippingStatus)}</span>
+              <span class="tag ${order.paymentStatus === "已付款" ? "tag-pay-paid" : "tag-pay-unpaid"}">${escapeHtml(order.paymentStatus)}</span>
+            </div>
+
+            ${details.length ? `<div class="detail-box">${details.join("")}</div>` : ""}
+
+            <div class="card-actions">
+              <button type="button" class="btn-sm" onclick="editOrder('${order.id}')">編輯</button>
+              <button type="button" class="btn-sm btn-sm-danger" onclick="deleteOrder('${order.id}')">刪除</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(isEdit = false) {
+      modalTitle.textContent = isEdit ? "編輯購物紀錄" : "新增購物紀錄";
+      orderModal.classList.add("open");
+    }
+
+    function closeModal() {
+      orderModal.classList.remove("open");
+      orderForm.reset();
+      document.getElementById("editId").value = "";
+    }
+
+    document.getElementById("openAddModalBtn").addEventListener("click", () => {
+      orderForm.reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("purchaseDate").value = new Date().toISOString().split("T")[0];
+      openModal(false);
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
+    orderModal.addEventListener("click", (e) => {
+      if (e.target === orderModal) closeModal();
+    });
+
+    quickUnpickedBtn.addEventListener("click", () => {
+      onlyUnpicked = !onlyUnpicked;
+      quickUnpickedBtn.classList.toggle("active", onlyUnpicked);
+      renderOrders();
+    });
+
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("editId").value;
+
+      const orderData = {
+        id: editId || "ord-" + Date.now(),
+        itemName: document.getElementById("itemName").value.trim(),
+        storeName: document.getElementById("storeName").value.trim(),
+        purchaseDate: document.getElementById("purchaseDate").value,
+        category: document.getElementById("category").value,
+        amount: Number(document.getElementById("amount").value) || 0,
+        shippingStatus: document.getElementById("shippingStatus").value,
+        paymentStatus: document.getElementById("paymentStatus").value,
+        paymentMethod: document.getElementById("paymentMethod").value,
+        orderNumber: document.getElementById("orderNumber").value.trim(),
+        trackingNumber: document.getElementById("trackingNumber").value.trim(),
+        pickupStore: document.getElementById("pickupStore").value.trim(),
+        pickupDeadline: document.getElementById("pickupDeadline").value,
+        notes: document.getElementById("notes").value.trim()
+      };
+
+      if (editId) {
+        orders = orders.map(o => (o.id === editId ? orderData : o));
+      } else {
+        orders.unshift(orderData);
+      }
+
+      closeModal();
+      renderOrders();
+    });
+
+    window.editOrder = function (id) {
+      const target = orders.find(o => o.id === id);
+      if (!target) return;
+
+      document.getElementById("editId").value = target.id;
+      document.getElementById("itemName").value = target.itemName;
+      document.getElementById("storeName").value = target.storeName;
+      document.getElementById("purchaseDate").value = target.purchaseDate;
+      document.getElementById("category").value = target.category;
+      document.getElementById("amount").value = target.amount;
+      document.getElementById("shippingStatus").value = target.shippingStatus;
+      document.getElementById("paymentStatus").value = target.paymentStatus;
+      document.getElementById("paymentMethod").value = target.paymentMethod;
+      document.getElementById("orderNumber").value = target.orderNumber;
+      document.getElementById("trackingNumber").value = target.trackingNumber;
+      document.getElementById("pickupStore").value = target.pickupStore;
+      document.getElementById("pickupDeadline").value = target.pickupDeadline;
+      document.getElementById("notes").value = target.notes;
+
+      openModal(true);
+    };
+
+    window.deleteOrder = function (id) {
+      if (!confirm("確定要刪除這筆購物紀錄嗎？")) return;
+      orders = orders.filter(o => o.id !== id);
+      renderOrders();
+    };
+
+    renderOrders();
+  </script>
+</body>
+</html>
