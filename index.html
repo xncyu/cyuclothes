@@ -8,6 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="cyu's Closet" />
+  <meta name="theme-color" content="#FCF9F5" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23F2D7DC'/%3E%3Ctext x='50' y='65' font-size='48' text-anchor='middle' fill='%23FFFFFF' font-family='serif'%3E%E2%99%A1%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -42,27 +44,37 @@
       color: var(--text-main);
       line-height: 1.6;
       min-height: 100vh;
-      padding-bottom: 48px;
+      padding-bottom: 60px;
     }
 
     .container {
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 24px 16px;
+      padding: 20px 16px;
     }
 
     /* Header */
     header {
       text-align: center;
-      padding: 20px 12px 24px;
+      padding: 18px 12px 22px;
     }
 
     header h1 {
       font-family: "Cormorant Garamond", serif;
-      font-size: 2.3rem;
+      font-size: 2.35rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .heart-accent {
+      font-size: 1.45rem;
+      color: var(--ballet-pink-deep);
+      font-weight: 400;
+      transform: translateY(-1px);
     }
 
     header p {
@@ -74,6 +86,65 @@
       letter-spacing: 0.06em;
     }
 
+    .heart-sub {
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--ballet-pink-deep);
+    }
+
+    /* Stats Dashboard (模組 3) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--light-gray);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-card.highlight {
+      background: linear-gradient(145deg, #FFFFFF 0%, var(--ballet-pink-soft) 100%);
+      border-color: var(--ballet-pink);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .stat-value {
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: 0.01em;
+    }
+
+    .stat-card.highlight .stat-value {
+      color: #B86E7D;
+    }
+
+    .stat-sub {
+      font-size: 0.73rem;
+      color: var(--text-sub);
+    }
+
     /* Action Bar */
     .action-bar {
       display: flex;
@@ -81,14 +152,22 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
+    }
+
+    .action-left,
+    .action-right {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .btn {
       border: none;
       border-radius: 999px;
-      padding: 11px 20px;
-      font-size: 0.92rem;
+      padding: 10px 18px;
+      font-size: 0.88rem;
       font-family: inherit;
       font-weight: 500;
       cursor: pointer;
@@ -122,12 +201,142 @@
       border-color: var(--ballet-pink-deep);
     }
 
+    .btn-outline {
+      background-color: var(--card-bg);
+      color: var(--text-sub);
+      border: 1px solid var(--border-gray);
+      padding: 8px 13px;
+      font-size: 0.8rem;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--light-gray);
+      color: var(--text-main);
+    }
+
     .badge-count {
       background-color: var(--ballet-pink-deep);
       color: #FFFFFF;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 1px 7px;
       border-radius: 999px;
+    }
+
+    /* Monthly Breakdown Pills (每月購物明細) */
+    .month-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .month-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .month-pill {
+      flex: 0 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gray);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .month-pill.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border-color: var(--text-main);
+    }
+
+    /* Search & Filter Panel (模組 3) */
+    .filter-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--light-gray);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border-gray);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      background: #FFFEFC;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--ballet-pink-deep);
+      box-shadow: 0 0 0 3px var(--ballet-pink-soft);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 680px) {
+      .filter-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-gray);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      background: #FFFEFC;
+      outline: none;
+    }
+
+    .filter-select:focus {
+      border-color: var(--ballet-pink-deep);
+    }
+
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      padding: 0 4px;
+      margin-bottom: 10px;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--ballet-pink-deep);
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: underline;
     }
 
     /* Order List */
@@ -167,20 +376,20 @@
     }
 
     .item-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
       color: var(--text-main);
     }
 
     .item-price {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
       color: var(--ballet-pink-deep);
       white-space: nowrap;
     }
 
     .meta-row {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-sub);
       display: flex;
       flex-wrap: wrap;
@@ -195,7 +404,7 @@
     }
 
     .tag {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       padding: 3px 10px;
       border-radius: 999px;
       font-weight: 500;
@@ -252,22 +461,29 @@
       justify-content: flex-end;
       gap: 8px;
       margin-top: auto;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px dashed var(--border-gray);
     }
 
     .btn-sm {
-      padding: 6px 14px;
-      font-size: 0.8rem;
+      padding: 6px 13px;
+      font-size: 0.78rem;
       border-radius: 999px;
       border: 1px solid var(--border-gray);
       background: #FFFFFF;
       color: var(--text-main);
       cursor: pointer;
+      font-family: inherit;
     }
 
     .btn-sm:hover {
       background-color: var(--light-gray);
+    }
+
+    .btn-sm-pickup {
+      border-color: var(--ballet-pink-deep);
+      color: #9E4F5E;
+      background: var(--ballet-pink-soft);
     }
 
     .btn-sm-danger {
@@ -282,11 +498,45 @@
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 48px 20px;
+      padding: 46px 20px;
       background: var(--card-bg);
       border-radius: var(--radius-lg);
       color: var(--text-sub);
       border: 1px dashed var(--border-gray);
+      font-size: 0.92rem;
+    }
+
+    /* Data Management Footer (模組 4) */
+    .data-footer {
+      margin-top: 26px;
+      background: var(--card-bg);
+      border: 1px solid var(--light-gray);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .data-info {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .data-info strong {
+      color: var(--text-main);
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 2px;
+    }
+
+    .data-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     /* Modal */
@@ -399,26 +649,145 @@
       background: var(--light-gray);
       color: var(--text-main);
     }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>cyu's Closet ♡</h1>
-      <p>My Shopping Diary ♡</p>
+      <h1>cyu's Closet <span class="heart-accent">♡</span></h1>
+      <p>My Shopping Diary <span class="heart-sub">♡</span></p>
     </header>
 
-    <section class="action-bar">
-      <button type="button" class="btn btn-quick-filter" id="quickUnpickedBtn">
-        快速篩選尚未取貨
-        <span class="badge-count" id="unpickedCount">0</span>
-      </button>
-      <button type="button" class="btn btn-primary" id="openAddModalBtn">
-        ＋ 新增購物紀錄
-      </button>
+    <!-- 模組 3：購物統計看板 -->
+    <section class="stats-grid" aria-label="購物花費統計">
+      <div class="stat-card">
+        <span class="stat-label">當日花費</span>
+        <span class="stat-value" id="statToday">NT$ 0</span>
+        <span class="stat-sub">今日購入總額</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">當周花費</span>
+        <span class="stat-value" id="statWeek">NT$ 0</span>
+        <span class="stat-sub">本週一至週日</span>
+      </div>
+      <div class="stat-card highlight">
+        <span class="stat-label">當月花費</span>
+        <span class="stat-value" id="statMonth">NT$ 0</span>
+        <span class="stat-sub" id="statMonthLabel">本月累計</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">購物總筆數</span>
+        <span class="stat-value" id="statCount">0 筆</span>
+        <span class="stat-sub" id="statTotalAmount">累計 NT$ 0</span>
+      </div>
     </section>
 
+    <!-- 快捷操作列 -->
+    <section class="action-bar">
+      <div class="action-left">
+        <button type="button" class="btn btn-quick-filter" id="quickUnpickedBtn">
+          快速篩選尚未取貨
+          <span class="badge-count" id="unpickedCount">0</span>
+        </button>
+      </div>
+      <div class="action-right">
+        <button type="button" class="btn btn-primary" id="openAddModalBtn">
+          ＋ 新增購物紀錄
+        </button>
+      </div>
+    </section>
+
+    <!-- 每月明細快捷切換 -->
+    <nav class="month-bar" id="monthBar" aria-label="每月購物明細"></nav>
+
+    <!-- 模組 3：搜尋、篩選與排序 -->
+    <section class="filter-panel">
+      <div class="search-row">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="搜尋商品名稱或店家名稱..."
+        />
+      </div>
+      <div class="filter-grid">
+        <select id="filterCategory" class="filter-select" aria-label="依商品分類篩選">
+          <option value="all">全部分類</option>
+          <option value="上衣">上衣</option>
+          <option value="裙子">裙子</option>
+          <option value="短褲">短褲</option>
+          <option value="長褲">長褲</option>
+          <option value="套裝">套裝</option>
+          <option value="外套">外套</option>
+        </select>
+
+        <select id="filterShipping" class="filter-select" aria-label="依貨況狀態篩選">
+          <option value="all">全部貨況</option>
+          <option value="備貨中">備貨中</option>
+          <option value="已出貨">已出貨</option>
+          <option value="到貨未取">到貨未取</option>
+          <option value="已取貨">已取貨</option>
+        </select>
+
+        <select id="filterPayment" class="filter-select" aria-label="依付款狀態篩選">
+          <option value="all">全部付款狀態</option>
+          <option value="待付款">待付款</option>
+          <option value="已付款">已付款</option>
+        </select>
+
+        <select id="sortSelect" class="filter-select" aria-label="排序方式">
+          <option value="date-desc">日期：新 → 舊</option>
+          <option value="date-asc">日期：舊 → 新</option>
+          <option value="amount-desc">金額：高 → 低</option>
+          <option value="amount-asc">金額：低 → 高</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="result-bar">
+      <span id="resultSummary">顯示 0 筆紀錄</span>
+      <button type="button" class="reset-link" id="resetFilterBtn" style="display: none;">清除所有篩選</button>
+    </div>
+
+    <!-- 訂單列表 -->
     <main class="order-list" id="orderList"></main>
+
+    <!-- 模組 4：資料保存、備份與匯出 -->
+    <footer class="data-footer">
+      <div class="data-info">
+        <strong>資料管理與備份</strong>
+        已自動儲存於本機瀏覽器（LocalStorage），重新整理不會遺失
+      </div>
+      <div class="data-buttons">
+        <button type="button" class="btn btn-outline" id="exportJsonBtn">匯出 JSON 備份</button>
+        <button type="button" class="btn btn-outline" id="importJsonBtn">匯入 JSON 還原</button>
+        <button type="button" class="btn btn-outline" id="exportCsvBtn">匯出 CSV 試算表</button>
+        <input type="file" id="importJsonFile" accept=".json,application/json" style="display: none;" />
+      </div>
+    </footer>
   </div>
 
   <!-- 新增 / 編輯 彈出視窗 -->
@@ -504,7 +873,7 @@
 
           <div class="form-group">
             <label for="pickupStore">取貨門市</label>
-            <input type="text" id="pickupStore" placeholder="例如：7-11 政大門市" />
+            <input type="text" id="pickupStore" placeholder="例如：7-11 指南門市" />
           </div>
 
           <div class="form-group">
@@ -526,67 +895,189 @@
     </div>
   </div>
 
-  <script>
-    // 第一版先使用暫存範例資料（模組 4 再加入 LocalStorage 永久保存）
-    let orders = [
-      {
-        id: "demo-1",
-        itemName: "芭蕾粉緞帶羅紋上衣",
-        storeName: "MEIER.Q",
-        purchaseDate: "2026-12-16",
-        category: "上衣",
-        amount: 790,
-        shippingStatus: "到貨未取",
-        paymentStatus: "待付款",
-        paymentMethod: "貨到付款",
-        orderNumber: "MQ2026121601",
-        trackingNumber: "711-8892341",
-        pickupStore: "7-11 指南門市",
-        pickupDeadline: "2026-12-22",
-        notes: "S 號，記得帶現金取貨"
-      },
-      {
-        id: "demo-2",
-        itemName: "奶油白毛呢百褶短裙",
-        storeName: "PAZZO",
-        purchaseDate: "2026-12-14",
-        category: "裙子",
-        amount: 990,
-        shippingStatus: "已出貨",
-        paymentStatus: "已付款",
-        paymentMethod: "信用卡",
-        orderNumber: "PZ2026121488",
-        trackingNumber: "FM-5521094",
-        pickupStore: "全家 政大店",
-        pickupDeadline: "",
-        notes: "免運活動購入"
-      },
-      {
-        id: "demo-3",
-        itemName: "燕麥色羊毛短版外套",
-        storeName: "ATTENTION",
-        purchaseDate: "2026-12-10",
-        category: "外套",
-        amount: 1680,
-        shippingStatus: "已取貨",
-        paymentStatus: "已付款",
-        paymentMethod: "行動支付",
-        orderNumber: "AT2026121033",
-        trackingNumber: "711-6612090",
-        pickupStore: "7-11 指南門市",
-        pickupDeadline: "2026-12-15",
-        notes: "版型很挺，穿起來很顯瘦"
-      }
-    ];
+  <div class="toast" id="toast"></div>
 
+  <script>
+    const STORAGE_KEY = "cyus_closet_orders_v1";
+
+    function getLocalDateStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getPrevMonthDateStr(dayNum) {
+      const d = new Date();
+      d.setDate(1);
+      d.setMonth(d.getMonth() - 1);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(dayNum).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseLocalDate(dateStr) {
+      if (!dateStr) return null;
+      const parts = dateStr.split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function getDefaultDemoOrders() {
+      return [
+        {
+          id: "demo-1",
+          itemName: "芭蕾粉緞帶羅紋上衣",
+          storeName: "MEIER.Q",
+          purchaseDate: getLocalDateStr(0),
+          category: "上衣",
+          amount: 790,
+          shippingStatus: "到貨未取",
+          paymentStatus: "待付款",
+          paymentMethod: "貨到付款",
+          orderNumber: "MQ2026121901",
+          trackingNumber: "711-8892341",
+          pickupStore: "7-11 指南門市",
+          pickupDeadline: getLocalDateStr(4),
+          notes: "S 號，記得帶現金取貨"
+        },
+        {
+          id: "demo-2",
+          itemName: "奶油白毛呢百褶短裙",
+          storeName: "PAZZO",
+          purchaseDate: getLocalDateStr(-1),
+          category: "裙子",
+          amount: 990,
+          shippingStatus: "已出貨",
+          paymentStatus: "已付款",
+          paymentMethod: "信用卡",
+          orderNumber: "PZ2026121888",
+          trackingNumber: "FM-5521094",
+          pickupStore: "全家 政大店",
+          pickupDeadline: "",
+          notes: "免運活動購入"
+        },
+        {
+          id: "demo-3",
+          itemName: "珍珠釦針織開襟外套",
+          storeName: "LOVFEE",
+          purchaseDate: getLocalDateStr(-2),
+          category: "外套",
+          amount: 1280,
+          shippingStatus: "到貨未取",
+          paymentStatus: "已付款",
+          paymentMethod: "行動支付",
+          orderNumber: "LF2026121712",
+          trackingNumber: "711-9034122",
+          pickupStore: "7-11 政大門市",
+          pickupDeadline: getLocalDateStr(2),
+          notes: "已付款，取貨記得帶證件"
+        },
+        {
+          id: "demo-4",
+          itemName: "燕麥色羊毛短版外套",
+          storeName: "ATTENTION",
+          purchaseDate: getLocalDateStr(-6),
+          category: "外套",
+          amount: 1680,
+          shippingStatus: "已取貨",
+          paymentStatus: "已付款",
+          paymentMethod: "行動支付",
+          orderNumber: "AT2026121333",
+          trackingNumber: "711-6612090",
+          pickupStore: "7-11 指南門市",
+          pickupDeadline: getLocalDateStr(-1),
+          notes: "版型很挺，穿起來很顯瘦"
+        },
+        {
+          id: "demo-5",
+          itemName: "杏色高腰西裝長褲",
+          storeName: "AIR SPACE",
+          purchaseDate: getPrevMonthDateStr(18),
+          category: "長褲",
+          amount: 890,
+          shippingStatus: "已取貨",
+          paymentStatus: "已付款",
+          paymentMethod: "信用卡",
+          orderNumber: "AS2026111805",
+          trackingNumber: "FM-3310294",
+          pickupStore: "全家 政大店",
+          pickupDeadline: getPrevMonthDateStr(25),
+          notes: "長度剛好不拖地"
+        },
+        {
+          id: "demo-6",
+          itemName: "溫柔米白兩件式針織套裝",
+          storeName: "Queen Shop",
+          purchaseDate: getPrevMonthDateStr(9),
+          category: "套裝",
+          amount: 1490,
+          shippingStatus: "已取貨",
+          paymentStatus: "已付款",
+          paymentMethod: "轉帳匯款",
+          orderNumber: "QS2026110921",
+          trackingNumber: "711-2201948",
+          pickupStore: "7-11 指南門市",
+          pickupDeadline: getPrevMonthDateStr(16),
+          notes: "雙十一折扣購入"
+        }
+      ];
+    }
+
+    function loadOrders() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === null) {
+          const initial = getDefaultDemoOrders();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+          return initial;
+        }
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return getDefaultDemoOrders();
+      }
+    }
+
+    function saveOrders() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+      } catch (err) {
+        showToast("儲存失敗，請檢查瀏覽器儲存空間");
+      }
+    }
+
+    let orders = loadOrders();
     let onlyUnpicked = false;
+    let selectedMonth = "all";
 
     const orderListEl = document.getElementById("orderList");
     const unpickedCountEl = document.getElementById("unpickedCount");
     const quickUnpickedBtn = document.getElementById("quickUnpickedBtn");
+    const monthBarEl = document.getElementById("monthBar");
+    const searchInput = document.getElementById("searchInput");
+    const filterCategory = document.getElementById("filterCategory");
+    const filterShipping = document.getElementById("filterShipping");
+    const filterPayment = document.getElementById("filterPayment");
+    const sortSelect = document.getElementById("sortSelect");
+    const resultSummary = document.getElementById("resultSummary");
+    const resetFilterBtn = document.getElementById("resetFilterBtn");
+
     const orderModal = document.getElementById("orderModal");
     const orderForm = document.getElementById("orderForm");
     const modalTitle = document.getElementById("modalTitle");
+    const toastEl = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -603,18 +1094,130 @@
       return "tag-status-normal";
     }
 
-    function renderOrders() {
+    function updateStats() {
+      const now = new Date();
+      const todayStr = getLocalDateStr(0);
+      const currentMonthStr = todayStr.slice(0, 7);
+
+      const todayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const dayOfWeek = todayDate.getDay();
+      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const weekStart = new Date(todayDate);
+      weekStart.setDate(todayDate.getDate() + diffToMonday);
+      const weekEnd = new Date(weekStart);
+      weekEnd.setDate(weekStart.getDate() + 6);
+
+      let todaySum = 0;
+      let weekSum = 0;
+      let monthSum = 0;
+      let totalSum = 0;
+
+      orders.forEach(o => {
+        const amt = Number(o.amount) || 0;
+        totalSum += amt;
+        if (o.purchaseDate === todayStr) todaySum += amt;
+        if ((o.purchaseDate || "").slice(0, 7) === currentMonthStr) monthSum += amt;
+
+        const d = parseLocalDate(o.purchaseDate);
+        if (d && d >= weekStart && d <= weekEnd) {
+          weekSum += amt;
+        }
+      });
+
+      document.getElementById("statToday").textContent = `NT$ ${todaySum.toLocaleString()}`;
+      document.getElementById("statWeek").textContent = `NT$ ${weekSum.toLocaleString()}`;
+      document.getElementById("statMonth").textContent = `NT$ ${monthSum.toLocaleString()}`;
+      document.getElementById("statMonthLabel").textContent = `${now.getMonth() + 1} 月累計消費`;
+      document.getElementById("statCount").textContent = `${orders.length} 筆`;
+      document.getElementById("statTotalAmount").textContent = `累計 NT$ ${totalSum.toLocaleString()}`;
+
       const arrivedCount = orders.filter(o => o.shippingStatus === "到貨未取").length;
       unpickedCountEl.textContent = arrivedCount;
+    }
 
-      const filtered = onlyUnpicked
-        ? orders.filter(o => o.shippingStatus === "到貨未取")
-        : orders;
+    function renderMonthBar() {
+      const monthMap = {};
+      orders.forEach(o => {
+        const ym = (o.purchaseDate || "").slice(0, 7);
+        if (!ym) return;
+        monthMap[ym] = (monthMap[ym] || 0) + (Number(o.amount) || 0);
+      });
+
+      const months = Object.keys(monthMap).sort((a, b) => b.localeCompare(a));
+      if (selectedMonth !== "all" && !monthMap[selectedMonth]) {
+        selectedMonth = "all";
+      }
+
+      const pills = [
+        `<button type="button" class="month-pill ${selectedMonth === "all" ? "active" : ""}" data-month="all">全部月份 (${orders.length})</button>`
+      ];
+
+      months.forEach(ym => {
+        const [y, m] = ym.split("-");
+        pills.push(
+          `<button type="button" class="month-pill ${selectedMonth === ym ? "active" : ""}" data-month="${ym}">${y}/${m} · NT$ ${monthMap[ym].toLocaleString()}</button>`
+        );
+      });
+
+      monthBarEl.innerHTML = pills.join("");
+      monthBarEl.querySelectorAll(".month-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedMonth = btn.dataset.month;
+          renderAll();
+        });
+      });
+    }
+
+    function getFilteredOrders() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const cat = filterCategory.value;
+      const ship = filterShipping.value;
+      const pay = filterPayment.value;
+      const sortBy = sortSelect.value;
+
+      let result = orders.filter(o => {
+        if (onlyUnpicked && o.shippingStatus !== "到貨未取") return false;
+        if (selectedMonth !== "all" && (o.purchaseDate || "").slice(0, 7) !== selectedMonth) return false;
+        if (cat !== "all" && o.category !== cat) return false;
+        if (ship !== "all" && o.shippingStatus !== ship) return false;
+        if (pay !== "all" && o.paymentStatus !== pay) return false;
+        if (keyword) {
+          const text = `${o.itemName || ""} ${o.storeName || ""}`.toLowerCase();
+          if (!text.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      result.sort((a, b) => {
+        if (sortBy === "date-desc") return (b.purchaseDate || "").localeCompare(a.purchaseDate || "");
+        if (sortBy === "date-asc") return (a.purchaseDate || "").localeCompare(b.purchaseDate || "");
+        if (sortBy === "amount-desc") return (Number(b.amount) || 0) - (Number(a.amount) || 0);
+        if (sortBy === "amount-asc") return (Number(a.amount) || 0) - (Number(b.amount) || 0);
+        return 0;
+      });
+
+      return result;
+    }
+
+    function renderOrders() {
+      const filtered = getFilteredOrders();
+      const filteredSum = filtered.reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
+
+      const hasActiveFilter =
+        onlyUnpicked ||
+        selectedMonth !== "all" ||
+        searchInput.value.trim() !== "" ||
+        filterCategory.value !== "all" ||
+        filterShipping.value !== "all" ||
+        filterPayment.value !== "all";
+
+      resultSummary.textContent = `顯示 ${filtered.length} 筆紀錄 · 小計 NT$ ${filteredSum.toLocaleString()}`;
+      resetFilterBtn.style.display = hasActiveFilter ? "inline" : "none";
 
       if (filtered.length === 0) {
         orderListEl.innerHTML = `
           <div class="empty-state">
-            ${onlyUnpicked ? "目前沒有「到貨未取」的包裹，不用擔心逾期 ♡" : "還沒有任何購物紀錄，點擊上方按鈕新增第一筆吧 ♡"}
+            ${onlyUnpicked ? "目前沒有「到貨未取」的包裹，不用擔心逾期 ♡" : "找不到符合條件的購物紀錄，試試調整篩選或新增一筆吧 ♡"}
           </div>
         `;
         return;
@@ -652,12 +1255,19 @@
             ${details.length ? `<div class="detail-box">${details.join("")}</div>` : ""}
 
             <div class="card-actions">
+              ${isUrgent ? `<button type="button" class="btn-sm btn-sm-pickup" onclick="markAsPickedUp('${order.id}')">標記已取貨</button>` : ""}
               <button type="button" class="btn-sm" onclick="editOrder('${order.id}')">編輯</button>
               <button type="button" class="btn-sm btn-sm-danger" onclick="deleteOrder('${order.id}')">刪除</button>
             </div>
           </article>
         `;
       }).join("");
+    }
+
+    function renderAll() {
+      updateStats();
+      renderMonthBar();
+      renderOrders();
     }
 
     function openModal(isEdit = false) {
@@ -674,7 +1284,7 @@
     document.getElementById("openAddModalBtn").addEventListener("click", () => {
       orderForm.reset();
       document.getElementById("editId").value = "";
-      document.getElementById("purchaseDate").value = new Date().toISOString().split("T")[0];
+      document.getElementById("purchaseDate").value = getLocalDateStr(0);
       openModal(false);
     });
 
@@ -687,7 +1297,30 @@
     quickUnpickedBtn.addEventListener("click", () => {
       onlyUnpicked = !onlyUnpicked;
       quickUnpickedBtn.classList.toggle("active", onlyUnpicked);
+      if (onlyUnpicked) filterShipping.value = "all";
       renderOrders();
+    });
+
+    [searchInput, filterCategory, filterShipping, filterPayment, sortSelect].forEach(el => {
+      el.addEventListener("input", () => {
+        if (el === filterShipping && filterShipping.value !== "all") {
+          onlyUnpicked = false;
+          quickUnpickedBtn.classList.remove("active");
+        }
+        renderOrders();
+      });
+    });
+
+    resetFilterBtn.addEventListener("click", () => {
+      onlyUnpicked = false;
+      quickUnpickedBtn.classList.remove("active");
+      selectedMonth = "all";
+      searchInput.value = "";
+      filterCategory.value = "all";
+      filterShipping.value = "all";
+      filterPayment.value = "all";
+      sortSelect.value = "date-desc";
+      renderAll();
     });
 
     orderForm.addEventListener("submit", (e) => {
@@ -713,13 +1346,25 @@
 
       if (editId) {
         orders = orders.map(o => (o.id === editId ? orderData : o));
+        showToast("已更新購物紀錄");
       } else {
         orders.unshift(orderData);
+        showToast("已新增並自動儲存");
       }
 
+      saveOrders();
       closeModal();
-      renderOrders();
+      renderAll();
     });
+
+    window.markAsPickedUp = function (id) {
+      orders = orders.map(o =>
+        o.id === id ? { ...o, shippingStatus: "已取貨", paymentStatus: "已付款" } : o
+      );
+      saveOrders();
+      renderAll();
+      showToast("已標記為「已取貨／已付款」♡");
+    };
 
     window.editOrder = function (id) {
       const target = orders.find(o => o.id === id);
@@ -733,12 +1378,12 @@
       document.getElementById("amount").value = target.amount;
       document.getElementById("shippingStatus").value = target.shippingStatus;
       document.getElementById("paymentStatus").value = target.paymentStatus;
-      document.getElementById("paymentMethod").value = target.paymentMethod;
-      document.getElementById("orderNumber").value = target.orderNumber;
-      document.getElementById("trackingNumber").value = target.trackingNumber;
-      document.getElementById("pickupStore").value = target.pickupStore;
-      document.getElementById("pickupDeadline").value = target.pickupDeadline;
-      document.getElementById("notes").value = target.notes;
+      document.getElementById("paymentMethod").value = target.paymentMethod || "貨到付款";
+      document.getElementById("orderNumber").value = target.orderNumber || "";
+      document.getElementById("trackingNumber").value = target.trackingNumber || "";
+      document.getElementById("pickupStore").value = target.pickupStore || "";
+      document.getElementById("pickupDeadline").value = target.pickupDeadline || "";
+      document.getElementById("notes").value = target.notes || "";
 
       openModal(true);
     };
@@ -746,10 +1391,78 @@
     window.deleteOrder = function (id) {
       if (!confirm("確定要刪除這筆購物紀錄嗎？")) return;
       orders = orders.filter(o => o.id !== id);
-      renderOrders();
+      saveOrders();
+      renderAll();
+      showToast("已刪除該筆紀錄");
     };
 
-    renderOrders();
+    // 模組 4：JSON 匯出（備份）
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(orders, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `cyus-closet-backup-${getLocalDateStr(0)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("已匯出 JSON 備份檔");
+    });
+
+    // 模組 4：JSON 匯入（還原）
+    const importJsonFile = document.getElementById("importJsonFile");
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      importJsonFile.value = "";
+      importJsonFile.click();
+    });
+
+    importJsonFile.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          if (!Array.isArray(imported)) throw new Error("格式不符");
+          if (!confirm(`共偵測到 ${imported.length} 筆紀錄，確定要覆蓋目前資料並還原嗎？`)) return;
+          orders = imported;
+          saveOrders();
+          renderAll();
+          showToast(`成功還原 ${imported.length} 筆紀錄`);
+        } catch (err) {
+          alert("匯入失敗：請確認檔案為正確的 JSON 備份格式。");
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    });
+
+    // 模組 4：CSV 匯出（加入 UTF-8 BOM 防止 Excel 中文亂碼）
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = [
+        "購買日期", "商品名稱", "購買店家", "商品分類", "實際付款金額(NT$)",
+        "貨況狀態", "付款狀態", "付款方式", "訂單編號", "物流追蹤編號",
+        "取貨門市", "取貨期限", "備註"
+      ];
+
+      const csvEscape = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+
+      const rows = orders.map(o => [
+        o.purchaseDate, o.itemName, o.storeName, o.category, o.amount,
+        o.shippingStatus, o.paymentStatus, o.paymentMethod, o.orderNumber,
+        o.trackingNumber, o.pickupStore, o.pickupDeadline, o.notes
+      ].map(csvEscape).join(","));
+
+      const csvContent = "\uFEFF" + [headers.map(csvEscape).join(","), ...rows].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `cyus-closet-orders-${getLocalDateStr(0)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("已匯出 CSV 試算表檔案");
+    });
+
+    renderAll();
   </script>
 </body>
 </html>
